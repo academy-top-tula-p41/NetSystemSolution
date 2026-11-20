@@ -1,4 +1,6 @@
 <Solution>
   <Project Path="EmployeeLibrary/EmployeeLibrary.csproj" />
+  <Project Path="NetSystemGarbageCollectorApp/NetSystemGarbageCollectorApp.csproj" Id="c6e3f71e-050f-47ed-b215-dac89b057fb8" />
   <Project Path="NetSystemProcessDomenAssamblyApp/NetSystemProcessDomenAssamblyApp.csproj" />
+  <Project Path="NetSystemReflectionApp/NetSystemReflectionApp.csproj" Id="9f0abdd8-c0bd-4500-a689-a5d42996929f" />
 </Solution>

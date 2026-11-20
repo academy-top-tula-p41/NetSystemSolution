@@ -1,0 +1,81 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace NetSystemReflectionApp
+{
+    public class Employee : IWorker, IMovable
+    {
+        static int identity = 0;
+        decimal salary;
+        DateOnly birthDate;
+        public string? Name { get; set; }
+
+        public static int Identity
+        {
+            get => identity;
+        }
+
+        public decimal Salary
+        {
+            get => salary;
+            set
+            {
+                if(value < 0)
+                    throw new ArgumentOutOfRangeException("Salary");
+                salary = value;
+            }
+        }
+
+        public DateOnly BirthDate
+        {
+            get => birthDate;
+            set
+            {
+                if(value > DateOnly.FromDateTime(DateTime.Now) ||
+                    (DateOnly.FromDateTime(DateTime.Now).Year - value.Year > 100))
+                    throw new ArgumentOutOfRangeException("BirthDate");
+
+            }
+        }
+
+        public Employee(string name, DateOnly birthDate, decimal Salary)
+        {
+            Name = name;
+            BirthDate = birthDate;
+            Salary = salary;
+        }
+
+        public Employee() 
+            : this("Anonim", DateOnly.FromDateTime(DateTime.Now), 0M) { }
+
+        public Employee(string name)
+            : this(name, DateOnly.FromDateTime(DateTime.Now), 0M) { }
+
+
+        public void Prize(in int ratio = 10)
+        {
+            Salary += Salary * ratio / 100;
+        }
+
+        public void Move()
+        {
+            Console.WriteLine($"Employee {Name} moving");
+        }
+
+        public void Work()
+        {
+            Console.WriteLine($"Employee {Name} working");
+        }
+    }
+
+    public interface IWorker
+    {
+        void Work();
+    }
+
+    public interface IMovable
+    {
+        void Move();
+    }
+}
