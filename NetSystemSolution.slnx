@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="EmployeeLibrary/EmployeeLibrary.csproj" />
+  <Project Path="NetSystemProcessDomenAssamblyApp/NetSystemProcessDomenAssamblyApp.csproj" />
+</Solution>
