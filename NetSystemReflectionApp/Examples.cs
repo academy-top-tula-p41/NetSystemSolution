@@ -45,7 +45,6 @@ namespace NetSystemReflectionApp
                 employeeTypeTable.AddRow($"{member.DeclaringType}", $"{member.MemberType}", $"{member.Name}");
             AnsiConsole.Write(employeeTypeTable);
         }
-
         public static void MethodsInfo()
         {
             Type employeeType = typeof(Employee);
@@ -70,6 +69,100 @@ namespace NetSystemReflectionApp
             }
 
             AnsiConsole.Write(employeeTypeTable);
+        }
+        public static void MethodsParametersInfo()
+        {
+            Type type = typeof(Employee);
+
+            foreach (MethodInfo method in type.GetMethods())
+            {
+                string methodStr = $"[red]{method.ReturnType.Name}[/] [green]{method.Name}[/] (";
+
+                ParameterInfo[] parameters = method.GetParameters();
+                string parametersStr = "";
+                for (int i = 0; i < parameters.Length; i++)
+                {
+                    ParameterInfo parameter = parameters[i];
+
+
+                    string modificator = "";
+                    if (parameter.IsIn)
+                        modificator += "in";
+                    if (parameter.IsOut)
+                        modificator += "out";
+
+                    parametersStr = $"[blue]{modificator} {parameter.ParameterType.Name}[/] {parameter.Name}";
+
+                    if (parameter.HasDefaultValue)
+                        parametersStr += $" = {parameter.DefaultValue}";
+
+                    if (i < parameters.Length - 1)
+                        parametersStr += ", ";
+                }
+                methodStr += $"{parametersStr})";
+
+                AnsiConsole.MarkupLine(methodStr);
+            }
+
+            Employee bob = new("Bobby", new(1998, 10, 23), 120000M);
+
+            var workMethod = bob.GetType()
+                                .GetMethod("Work", BindingFlags.Public | BindingFlags.Instance | BindingFlags.NonPublic);
+
+            workMethod?.Invoke(bob, null);
+
+            var prizeMethod = bob.GetType()
+                                 .GetMethod("Prize", BindingFlags.Public | BindingFlags.Instance | BindingFlags.NonPublic);
+
+            decimal salary = (decimal)prizeMethod?.Invoke(bob, new object[] { 20 });
+            Console.WriteLine(salary);
+
+            var printDocMethod = bob.GetType()
+                                    .GetMethod("PrintDocument", BindingFlags.Public | BindingFlags.Instance | BindingFlags.NonPublic);
+
+            var printDocStringMethod = printDocMethod.MakeGenericMethod(typeof(string));
+            printDocStringMethod?.Invoke(bob, new object[] { "123456" });
+
+            var printDocIntMethod = printDocMethod.MakeGenericMethod(typeof(int));
+            printDocIntMethod?.Invoke(bob, new object[] { 654321 });
+        }
+        public static void ConstructorsInfo()
+        {
+            Type type = typeof(Employee);
+
+            foreach (ConstructorInfo ctor in type.GetConstructors(
+                BindingFlags.Instance | BindingFlags.Public))
+            {
+                string modificator = "";
+                if (ctor.IsPublic)
+                    modificator += "public";
+                else if (ctor.IsPrivate)
+                    modificator += "private";
+                else if (ctor.IsAssembly)
+                    modificator += "internal";
+                else if (ctor.IsFamily)
+                    modificator += "protected";
+                else if (ctor.IsFamilyAndAssembly)
+                    modificator += "private protected";
+                else if (ctor.IsFamilyOrAssembly)
+                    modificator += "protected internal";
+
+                string parametersStr = "";
+                ParameterInfo[] parameters = ctor.GetParameters();
+                for (int i = 0; i < parameters.Length; i++)
+                {
+                    var param = parameters[i];
+                    parametersStr += $"[blue]{param.ParameterType.Name}[/] [darkblue]{param.Name}[/]";
+                    if (i < parameters.Length - 1) parametersStr += ", ";
+                }
+
+                AnsiConsole.MarkupLine($"[blue]{modificator} [/] [yellow]{type.Name}[/]({parametersStr})");
+
+                object? instance = Activator.CreateInstance(type, new object[] { "Sammy", new DateOnly(1998, 9, 21), 100000M });
+                var workMethod = type.GetMethod("Work");
+
+                workMethod?.Invoke(instance, null);
+            }
         }
     }
 }

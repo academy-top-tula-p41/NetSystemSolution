@@ -4,6 +4,7 @@ using System.Text;
 
 namespace NetSystemReflectionApp
 {
+    [AgeValidation(18, 65)]
     public class Employee : IWorker, IMovable
     {
         static int identity = 0;
@@ -39,7 +40,7 @@ namespace NetSystemReflectionApp
             }
         }
 
-        public Employee(string name, DateOnly birthDate, decimal Salary)
+        public Employee(string name, DateOnly birthDate, decimal salary)
         {
             Name = name;
             BirthDate = birthDate;
@@ -53,9 +54,10 @@ namespace NetSystemReflectionApp
             : this(name, DateOnly.FromDateTime(DateTime.Now), 0M) { }
 
 
-        public void Prize(in int ratio = 10)
+        public decimal Prize(in int ratio = 10)
         {
-            Salary += Salary * ratio / 100;
+            salary += salary * ratio / 100;
+            return salary;
         }
 
         public void Move()
@@ -67,6 +69,12 @@ namespace NetSystemReflectionApp
         {
             Console.WriteLine($"Employee {Name} working");
         }
+
+        public void PrintDocument<T>(T number)
+        {
+            Console.WriteLine($"Document number { number }");
+        }
+
     }
 
     public interface IWorker

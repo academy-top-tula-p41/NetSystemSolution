@@ -104,7 +104,15 @@ namespace NetSystemProcessDomenAssamblyApp
 
             AnsiConsole.Write(typesTable);
 
-            Type? employeeType = employeeLibraryAssembly.GetTypes()[0];
+            string typeName = "employee";
+            Type? employeeType = null; //employeeLibraryAssembly.GetTypes()[0];
+            foreach (Type type in types)
+                if (type.Name.ToLower() == typeName.ToLower())
+                {
+                    employeeType = type;
+                    break;
+                }
+                    
 
             ConstructorInfo constructor = employeeType.GetConstructors()[0];
 
