@@ -18,7 +18,7 @@ employee.AgeInc = (Action<int>)((int inc = 1) => employee.Age += inc);
 dynamic tom = new Person();
 tom.Name = "Tommy";
 tom.Age = 26;
-tom.AgeInc = (Action<int>)((inc) => employee.Age += inc);
+
 tom.AgeInc(2);
 Console.WriteLine(tom.Age);
 

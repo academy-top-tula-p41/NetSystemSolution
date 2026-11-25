@@ -41,12 +41,13 @@ namespace NetSystemProcessDomenAssamblyApp
         }
         public static void GetThreadsOfProcess()
         {
-            AnsiConsole.MarkupLine("Threads of [blue]Visual Studio[/]");
+            AnsiConsole.MarkupLine($"Threads of [blue]Visual Studio[/]");
 
             Process visualStudioProcess = Process.GetProcessesByName("devenv")[0];
             ProcessThreadCollection processThreads = visualStudioProcess.Threads;
 
             var threadsTable = new Table().AddColumn("Thread Id");
+            threadsTable.Caption($"{visualStudioProcess.Threads.Count}");
 
             foreach (ProcessThread thread in processThreads)
                 threadsTable.AddRow($"{thread.Id}");

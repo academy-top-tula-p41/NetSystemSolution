@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="../NetSystemThreadsApp/NetSystemThreadsApp.csproj" Id="0e75bc1c-27a3-4154-97b6-ec2cb82867cf" />
   <Project Path="EmployeeLibrary/EmployeeLibrary.csproj" />
   <Project Path="NetSystemDynamicLanguageRuntimeApp/NetSystemDynamicLanguageRuntimeApp.csproj" Id="f64aead8-944d-4b8e-82fe-0bd6580783e8" />
   <Project Path="NetSystemGarbageCollectorApp/NetSystemGarbageCollectorApp.csproj" Id="c6e3f71e-050f-47ed-b215-dac89b057fb8" />

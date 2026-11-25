@@ -1,17 +1,19 @@
 ﻿using System.Diagnostics;
 using System.Reflection;
 using System.Runtime.Loader;
-
+using NetSystemProcessDomenAssamblyApp;
 using Spectre.Console;
 
-UseGaussAmount(1000);
+Examples.GetThreadsOfProcess();
 
-GC.Collect();
-GC.WaitForPendingFinalizers();
+//UseGaussAmount(1000);
 
-Console.WriteLine("\n\nAfter GC working");
+//GC.Collect();
+//GC.WaitForPendingFinalizers();
 
-AssampliesPrint();
+//Console.WriteLine("\n\nAfter GC working");
+
+//AssampliesPrint();
 
 
 void AssampliesPrint()
