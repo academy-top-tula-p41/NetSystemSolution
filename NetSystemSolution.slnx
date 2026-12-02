@@ -5,6 +5,8 @@
   <Project Path="NetSystemDynamicLanguageRuntimeApp/NetSystemDynamicLanguageRuntimeApp.csproj" Id="f64aead8-944d-4b8e-82fe-0bd6580783e8" />
   <Project Path="NetSystemGarbageCollectorApp/NetSystemGarbageCollectorApp.csproj" Id="c6e3f71e-050f-47ed-b215-dac89b057fb8" />
   <Project Path="NetSystemProcessDomenAssamblyApp/NetSystemProcessDomenAssamblyApp.csproj" />
+  <Project Path="NetSystemProgressBarApp/NetSystemProgressBarApp.csproj" Id="daf5bd70-1c50-45e0-ae61-6e8063335161" />
   <Project Path="NetSystemReflectionApp/NetSystemReflectionApp.csproj" Id="9f0abdd8-c0bd-4500-a689-a5d42996929f" />
   <Project Path="NetSystemThreadsDesktopApp/NetSystemThreadsDesktopApp.csproj" Id="5541d1f1-a0f2-4d03-b601-52cd26ae6418" />
+  <Project Path="WpfProgressBarApp/WpfProgressBarApp.csproj" Id="3219adbc-4a56-4f12-9ec7-4be3e5360476" />
 </Solution>
